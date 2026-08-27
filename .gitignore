@@ -1,0 +1,23 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# TeX 辅助文件（用户论文构建时产生，非 skill 资产）
+*.aux
+*.log
+*.out
+*.toc
+
+# Word 锁文件
+~$*.docx
+
+# 本地工作产物（用户论文目录，非 skill 资产）
+figs/
+tikz_src/
+img/
+mmd/
+media/
+
+# 本地环境
+.puppeteer.json
+.env

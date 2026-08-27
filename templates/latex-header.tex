@@ -1,0 +1,14 @@
+% 供 md2paper.sh / pandoc -H 使用:LaTeX 侧 Unicode 字符映射与浮动控制
+% 1) 纯文本 ε(U+03B5)在 lmroman 缺字,映射为数学模式
+%    (docx 显示 Unicode、pdf 渲染数学符号,两全)
+%    注意:必须写 \(...\)(数学模式开关),不能写 \\(...\\)(换行命令)
+\usepackage{newunicodechar}
+\newunicodechar{ε}{\(\varepsilon\)}
+% 2) 图片强制就地放置,避免页底溢出导致图题被挤出页面
+\usepackage{float}
+\floatplacement{figure}{H}
+% 3) 页码移到页脚居中(ctexart 默认页眉左=标题、右=页码;清掉页眉页码)
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyfoot[C]{\thepage}
+\fancyhead[R]{}

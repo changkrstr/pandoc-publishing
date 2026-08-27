@@ -1,0 +1,12 @@
+# pandoc-crossref 中文配置(论文用)
+# 用法: pandoc paper.md -o paper.docx -F pandoc-crossref -M crossrefYaml=pandoc-crossref.yaml
+# 注意:
+#   - 键名必须驼峰 crossrefYaml(连字符 crossref-yaml 会静默失效,图题变英文 Figure)
+#   - 不要设置 figLabels/eqnLabels/tblLabels,填中文会报 "Unknown numeration type" 崩掉
+figPrefix: "图"
+eqnPrefix: "式"
+tblPrefix: "表"
+secPrefix: "第"
+figureTitle: "图"
+tableTitle: "表"
+chapters: false

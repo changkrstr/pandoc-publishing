@@ -1,0 +1,42 @@
+% TikZ 中文流程图模板(数模论文/报告用)
+% 指定样式:直角 / 黑白 / 高对比 / 紧凑 —— 论文手工绘制风格
+% 编译: xelatex -interaction=nonstopmode fig.tex
+% 转 PNG: python -c "import pymupdf; d=pymupdf.open('fig.pdf'); d[0].get_pixmap(dpi=300).save('fig.png')"
+% 布局建议: 纵向 below=of 链式; 分支 below left/right=of + -| 正交连线;
+%           分支标签 node[above, font=\scriptsize]; 节点间距 6mm 保持紧凑
+\documentclass[border=8pt]{standalone}
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\setCJKmainfont{Microsoft YaHei}
+\tikzset{
+  box/.style={rectangle, draw=black, line width=0.8pt, fill=white,
+              text=black, align=center, inner sep=4pt,
+              font=\small},
+  core/.style={rectangle, draw=black, line width=1.1pt, fill=black!6,
+               text=black, align=center, inner sep=4pt,
+               font=\small},
+  warn/.style={rectangle, draw=black, line width=0.8pt, fill=black!8,
+               text=black, align=center, inner sep=4pt,
+               font=\small},
+  concl/.style={rectangle, draw=black, line width=1.1pt, fill=black!12,
+                text=black, align=center, inner sep=4pt,
+                font=\small},
+  dec/.style={diamond, draw=black, line width=0.8pt, fill=white,
+              text=black, align=center, inner sep=1pt, font=\small, aspect=1.8},
+  arrow/.style={-{Stealth[length=2.2mm]}, draw=black!70, line width=0.7pt}
+}
+\begin{document}
+\begin{tikzpicture}[node distance=6mm and 8mm]
+  % ===== 节点 =====
+  % \node[box] (A) {节点文字\\第二行};
+  % \node[dec, below=of A] (B) {判断?};
+  % \node[core, right=of B] (C) {核心节点};
+
+  % ===== 连线 =====
+  % \draw[arrow] (A) -- (B);
+  % \draw[arrow] (B) -- node[above, font=\scriptsize] {是} (C);
+  % \draw[arrow] (B) -| node[pos=0.25, above, font=\scriptsize] {E1} (D);
+  % \draw[arrow] (E) |- (G);   % 正交连线避免交叉
+\end{tikzpicture}
+\end{document}
