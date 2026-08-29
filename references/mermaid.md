@@ -54,19 +54,21 @@ graph LR
 ```
 
 - ER 图同理:实体太多纵向堆叠(3475×5860),嵌入宽度降到 70% 可同页;仍分页就减小 width 或拆子图。
-- **字体与宽度取舍(用户偏好)**:字体保持 16px 不降;图题分页时**优先降 width**(方形
-  流程图 90%→80%,ER 图 70%→60%),最后才考虑拆图/改布局。
+- **字体与宽度取舍(用户偏好)**:字体保持 22px 不降(2026-08-29 由 16px 调大,16px 在整页
+  宽图里显示偏小);图题分页时**优先降 width**(方形流程图 90%→80%,ER 图 70%→60%),
+  最后才考虑拆图/改布局。
 
 ## 样式自定义(去 AI 模板感)
 
 默认主题(高饱和蓝绿/圆角/阴影)模板感重。用 `%%{init}%%` + `classDef` 定制成浅色底、
 细灰边、无霓虹色的专业风格。可复用模板见 `templates/mermaid-style.md`。
 
-**用户偏好(明确)**:mermaid 图字体偏大(fontSize **16px**,不要 14px);md 里声明的嵌入宽度
+**用户偏好(明确)**:mermaid 图字体偏大(fontSize **22px**,不要 14px;16px 曾偏小,
+2026-08-29 调大);md 里声明的嵌入宽度
 尽量宽:方形流程图(ratio≈1.3)用 **width=90%**、架构图 **85%**;ER 图等比例 <0.7 的高图
 保持 **70%**(再宽会图题分页)。黑白高对比优先:本机实际项目用 `primaryBorderColor:"#000000"`、
 `lineColor:"#000000"`、`primaryTextColor:"#000000"`、`primaryColor:"#ffffff"`(纯黑白,
-灰阶仅 classDef 区分),subgraph 标题也走黑白。注意:字体 16px 会让图更高,若图题分页优先减
+灰阶仅 classDef 区分),subgraph 标题也走黑白。注意:字体 22px 会让图更高,若图题分页优先减
 宽度,不要降字体。
 
 **坑**:`classDef` 必须写在 `graph` 声明之后,写在 init 块后、graph 前会报
@@ -78,6 +80,16 @@ warn 淡橙(瓶颈/排队)、concl 淡绿(结论)。
 `Lexical error ... Unrecognized text`。ER 图(CDM/PDM)只能靠 init 的 `themeVariables` 调
 外观(黑白高对比已够用),不要往 erDiagram 里写 classDef;要区分实体颜色时改用 `erDiagram`
 的 `entity { }` 内 `style` 或放弃上色。
+
+**坑3(2026-08-29)**:`linkStyle N stroke-width:0` 只隐藏线条,箭头 marker 仍残留——
+节点上会出现"凭空悬空箭头"。用隐藏边做排版(如让叶子节点下沉一行)时,必须同时写
+`linkStyle N stroke-width:0,marker-end:none`。验证:`marker-end:none` 以 CSS 覆盖 path 的
+`marker-end="url(#...)"`,对 flowchart 生效。排版替代思路:若想"节点 A 有真实连线到父、
+位置却在下一行",给 A 同时连父节点(可见)和上一行节点(隐藏边),rank 由最长路径决定。
+
+**坑4(2026-08-29)**:从旧文档复制 mmd 源(如早期 er-diagram.mmd)继续用时,`fontSize`
+可能残留 **14px** 而非当前偏好的 22px,渲染出来明显偏小且不易察觉。复制后先 grep
+`fontSize` 统一检查。
 
 ## Draw.io(用户显式点名才用)
 
