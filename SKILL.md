@@ -13,6 +13,19 @@ metadata:
 从 markdown 源生成 docx/PDF 论文或报告,要求图表/公式自动编号与交叉引用,支持 TikZ、mermaid。
 典型场景:数模论文(配合 `math-modeling-cn`)、课程/实训交付报告、技术文档、批量重生成。
 
+## 工作流
+
+建立./docs/{Title}作为工作目录 -> 撰写Title_raw.md -> 单独分离mmd/tikz渲染出图 -> 撰写Title.md，加入交叉引用 -> 编译导出docx,pdf
+
+工作目录结构示例
+```
+./docs/项目需求文档/
+├── 项目需求文档_raw.md         #原始文档，纯文本，使用代码块嵌入mermaid/tikz/svg
+├── 项目需求文档.md             #分离mmd/tikz/svg后的文档，使用图片链接引入img/中的成图
+├── mmd(或tikz,svg)/            #存放分离mmd/tikz/svg
+└── img/                        #渲染出的图片
+```
+
 ## 出图优先级(务必遵守)
 
 - **默认 = mermaid + mmdc 直渲**(写 `.mmd` → `mmdc` 渲染 → 标准图片语法嵌入)。**所有图默认走这条**,除非用户点名别的。
